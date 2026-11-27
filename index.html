@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal SST · Nexora Soft S.A.S. — Matriz de peligros y pausas activas</title>
+<meta name="description" content="Prototipo web de Seguridad y Salud en el Trabajo para Nexora Soft S.A.S.: matriz de peligros GTC 45 interactiva, pausas activas, alertas de fatiga, galería antes/después, glosario SST, puesto ideal y lista de chequeo QA.">
+<meta name="theme-color" content="#0b6e74">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e74'/%3E%3Cpath d='M32 12l18 7v13c0 11-8 18-18 21-10-3-18-10-18-21V19z' fill='%23fff'/%3E%3Cpath d='M23 33l7 7 12-14' fill='none' stroke='%23f08a24' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#inicio" aria-label="Nexora Soft, inicio">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="30" height="30"><path d="M32 6l22 8v17c0 14-9.5 23-22 27C19.500 54 10 45 10 31V14z" fill="#fff"/><path d="M22 32l8 8 14-16" fill="none" stroke="#f08a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand__txt"><strong>Nexora Soft</strong><small>Portal SST</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Secciones">
+      <a href="#matriz">Matriz</a>
+      <a href="#galeria">Galería</a>
+      <a href="#pausas">Pausas activas</a>
+      <a href="#fatiga">Fatiga</a>
+      <a href="#glosario">Glosario</a>
+      <a href="#puesto">Puesto ideal</a>
+      <a href="#qa">Lista QA</a>
+      <a href="#emergencias">Emergencias</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ===================== INICIO ===================== -->
+<section class="hero" id="inicio">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">Seguridad y Salud en el Trabajo · Actividad 5</p>
+      <h1>Cuidar a quien programa es parte del producto.</h1>
+      <p class="lead">Herramienta interactiva de SST para <strong>Nexora Soft S.A.S.</strong>, empresa de desarrollo de software a la medida para mypymes del Tolima. Identifica peligros, haz pausas guiadas, controla la fatiga y audita el puesto de trabajo.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#matriz">Ver matriz de peligros</a>
+        <a class="btn btn--ghost" href="#pausas">Hacer una pausa activa</a>
+      </div>
+      <dl class="kpis" id="kpis" aria-label="Resumen del portal"></dl>
+    </div>
+    <aside class="hero__card" aria-label="Resumen de riesgo">
+      <h2>Panorama de riesgo</h2>
+      <p class="muted small">Valoración GTC 45 de los 20 peligros identificados.</p>
+      <div id="heroChart"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip__in" id="empresa">
+    <div>
+      <h2 class="h3">Empresa base</h2>
+      <p>Nexora Soft S.A.S. desarrolla software a la medida, integra sistemas y presta soporte técnico. Opera en una sola planta de unos 120&nbsp;m² con <strong>25 trabajadores</strong>. El área de TI (desarrollo, QA, DevOps y soporte) es el centro de la empresa: de ahí sale lo que se vende.</p>
+    </div>
+    <div class="team" id="team" aria-label="Cargos de la empresa"></div>
+  </div>
+</section>
+
+<!-- ===================== MATRIZ ===================== -->
+<section class="sec" id="matriz">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">1 · Matriz de peligros</p>
+      <h2>Matriz de peligros interactiva (GTC 45)</h2>
+      <p class="lead">Filtra por tipo de peligro, nivel de riesgo o texto. Toca una celda del mapa de calor para ver qué peligros caen en ella y abre cualquier fila para leer el antes, el posible ATEL y el plan de mejora.</p>
+    </header>
+
+    <div class="matrix-top">
+      <div class="card heat">
+        <h3>Mapa de calor: probabilidad × consecuencia</h3>
+        <div id="heat" class="heat__grid" role="group" aria-label="Mapa de calor de riesgos"></div>
+        <p class="small muted">Cada punto numerado es un peligro de la lista. Color de celda = nivel de riesgo más alto que contiene.</p>
+      </div>
+      <div class="card legend">
+        <h3>Niveles de riesgo</h3>
+        <ul class="levels" id="levels"></ul>
+        <details class="scales">
+          <summary>Cómo se calcula</summary>
+          <p class="small"><strong>NP</strong> (nivel de probabilidad) = ND × NE. <strong>NR</strong> (nivel de riesgo) = NP × NC.</p>
+          <ul class="small">
+            <li><strong>ND</strong> deficiencia: 10 muy alto · 6 alto · 2 medio</li>
+            <li><strong>NE</strong> exposición: 4 continua · 3 frecuente · 2 ocasional · 1 esporádica</li>
+            <li><strong>NC</strong> consecuencia: 10 leve · 25 grave · 60 muy grave · 100 mortal</li>
+          </ul>
+          <p class="small muted">Los valores son una propuesta de valoración para esta práctica y deben validarse con el Coordinador SST y el COPASST.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="toolbar" role="search">
+      <label class="search"><span class="sr">Buscar peligro</span>
+        <input id="hSearch" type="search" placeholder="Buscar: cable, postura, servidores…" autocomplete="off">
+      </label>
+      <label class="select"><span class="sr">Ordenar por</span>
+        <select id="hSort">
+          <option value="nr">Mayor riesgo primero</option>
+          <option value="n">Orden de la actividad 4</option>
+          <option value="nombre">Nombre (A–Z)</option>
+        </select>
+      </label>
+    </div>
+    <div class="filters">
+      <div class="chips" id="fClase" role="group" aria-label="Filtrar por tipo de peligro"></div>
+      <div class="chips" id="fNivel" role="group" aria-label="Filtrar por nivel de riesgo"></div>
+    </div>
+    <p class="count" id="hCount" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table class="mx" id="mx">
+        <thead><tr><th>N.°</th><th>Peligro</th><th>Tipo</th><th>NP</th><th>NC</th><th>NR</th><th>Nivel</th><th>Controles</th><th><span class="sr">Detalle</span></th></tr></thead>
+        <tbody id="mxBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERIA ===================== -->
+<section class="sec sec--alt" id="galeria">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">2 · Evidencia visual</p>
+      <h2>Galería de peligros: antes y después</h2>
+      <p class="lead">Las 20 situaciones documentadas en la Actividad 4. Abre una imagen para ver el <strong>antes</strong> (peligro y posible ATEL) y el <strong>después</strong> (plan de mejora según la jerarquía de controles).</p>
+    </header>
+    <div class="chips" id="gClase" role="group" aria-label="Filtrar galería por tipo"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ===================== PAUSAS ===================== -->
+<section class="sec" id="pausas">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">3 · Pausas activas</p>
+      <h2>Rutinas guiadas para manos, cuello, tronco y vista</h2>
+      <p class="lead">Elige una rutina y sigue los pasos con el cronómetro. Si sientes dolor, detén el ejercicio y consulta al Coordinador SST.</p>
+    </header>
+    <div class="tabs" id="rTabs" role="tablist" aria-label="Rutinas"></div>
+    <div class="player card" id="player" aria-live="off"></div>
+  </div>
+</section>
+
+<!-- ===================== FATIGA ===================== -->
+<section class="sec sec--alt" id="fatiga">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">4 · Alertas de fatiga</p>
+      <h2>Temporizadores para programadores</h2>
+      <p class="lead">Inicia tu jornada y el portal te avisará cuándo descansar la vista, levantarte o cerrar un bloque de enfoque. Deja esta pestaña abierta mientras trabajas.</p>
+    </header>
+    <div class="fat-bar card">
+      <div class="fat-bar__btns">
+        <button class="btn btn--primary" id="fStart">▶ Iniciar jornada</button>
+        <button class="btn btn--ghost" id="fStop" disabled>■ Detener</button>
+      </div>
+      <label class="check"><input type="checkbox" id="fDemo"> Modo demostración (el tiempo corre 60 veces más rápido)</label>
+      <label class="check"><input type="checkbox" id="fSound" checked> Sonido</label>
+      <div class="fat-stats" aria-live="polite">
+        <div><strong id="stBreaks">0</strong><span>descansos hoy</span></div>
+        <div><strong id="stWork">0 min</strong><span>de trabajo en esta sesión</span></div>
+      </div>
+    </div>
+    <div class="alerts" id="alerts"></div>
+    <p class="small muted">Las configuraciones se guardan en este navegador. En el modo demostración, 20 minutos pasan en 20 segundos.</p>
+  </div>
+</section>
+
+<!-- ===================== GLOSARIO ===================== -->
+<section class="sec" id="glosario">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">5 · Glosario</p>
+      <h2>30 términos de SST aplicados al desarrollo de software</h2>
+      <p class="lead">Busca por palabra o filtra por categoría. Cada término trae su definición y un ejemplo real en Nexora Soft.</p>
+    </header>
+    <div class="toolbar">
+      <label class="search"><span class="sr">Buscar en el glosario</span>
+        <input id="gSearch" type="search" placeholder="Buscar término o ejemplo… (atajo: /)" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips" id="gCat" role="group" aria-label="Filtrar glosario por categoría"></div>
+    <p class="count" id="gCount" aria-live="polite"></p>
+    <div class="glos" id="glos"></div>
+  </div>
+</section>
+
+<!-- ===================== PUESTO IDEAL ===================== -->
+<section class="sec sec--alt" id="puesto">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">6 · Puesto de trabajo ideal</p>
+      <h2>Puesto ideal para un desarrollador de software</h2>
+      <p class="lead">Medidas ergonómicas, iluminación, periféricos y gestión de cables. Toca un número del dibujo para ver su detalle.</p>
+    </header>
+    <div class="puesto">
+      <figure class="card puesto__fig">
+        <svg id="puestoSvg" viewBox="0 0 680 440" role="img" aria-labelledby="puestoT puestoD">
+          <title id="puestoT">Puesto ideal de un desarrollador</title>
+          <desc id="puestoD">Vista lateral de una persona sentada frente a un computador con codos a 90 grados, pies apoyados, pantalla a la altura de los ojos, iluminación superior y cables recogidos bajo el escritorio.</desc>
+          <defs>
+            <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd43b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="680" height="440" rx="16" fill="#eef3f1"/>
+          <rect x="0" y="390" width="680" height="50" fill="#d6dfdb"/>
+          <!-- lampara -->
+          <rect x="290" y="22" width="190" height="12" rx="6" fill="#495057"/>
+          <polygon points="300,34 470,34 540,300 230,300" fill="url(#ray)"/>
+          <!-- escritorio -->
+          <rect x="290" y="262" width="330" height="12" rx="3" fill="#8d6e50"/>
+          <rect x="300" y="274" width="10" height="116" fill="#6b533d"/>
+          <rect x="598" y="274" width="10" height="116" fill="#6b533d"/>
+          <!-- bandeja de cables -->
+          <rect x="360" y="282" width="200" height="9" rx="3" fill="#adb5bd" stroke="#6c757d" stroke-dasharray="4 3"/>
+          <path d="M370 287h180" stroke="#212529" stroke-width="3" stroke-linecap="round"/>
+          <path d="M520 285v-11" stroke="#212529" stroke-width="3"/>
+          <!-- monitor -->
+          <rect x="478" y="170" width="12" height="82" rx="3" fill="#212529" transform="rotate(-8 484 211)"/>
+          <rect x="470" y="252" width="60" height="10" rx="3" fill="#495057"/>
+          <rect x="497" y="236" width="8" height="18" fill="#495057"/>
+          <!-- teclado y mouse -->
+          <rect x="350" y="252" width="80" height="10" rx="3" fill="#343a40"/>
+          <rect x="445" y="254" width="24" height="8" rx="4" fill="#343a40"/>
+          <!-- silla -->
+          <rect x="196" y="204" width="12" height="96" rx="6" fill="#0b6e74" transform="rotate(-6 202 252)"/>
+          <rect x="198" y="304" width="100" height="14" rx="6" fill="#0b6e74"/>
+          <rect x="242" y="318" width="10" height="46" fill="#495057"/>
+          <rect x="196" y="364" width="104" height="9" rx="4" fill="#495057"/>
+          <circle cx="204" cy="382" r="8" fill="#212529"/><circle cx="292" cy="382" r="8" fill="#212529"/><circle cx="248" cy="382" r="8" fill="#212529"/>
+          <!-- reposapies -->
+          <polygon points="330,390 400,390 400,378 345,368" fill="#adb5bd"/>
+          <!-- persona -->
+          <g stroke="#1c3d5a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M238 198 L232 292"/>
+            <path d="M232 296 L330 298"/>
+            <path d="M330 298 L338 374"/>
+          </g>
+          <g stroke="#2c6e9b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M240 214 L262 258"/>
+            <path d="M262 258 L352 254"/>
+          </g>
+          <ellipse cx="352" cy="381" rx="22" ry="7" fill="#212529" transform="rotate(-8 352 381)"/>
+          <circle cx="246" cy="172" r="23" fill="#f1c9a5"/>
+          <path d="M226 168c4-18 30-22 42-8-10-4-24-2-42 8z" fill="#3b2a20"/>
+          <!-- linea de mirada y distancia -->
+          <path d="M268 172 L474 186" stroke="#e8590c" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+          <g fill="#e8590c" font-size="13" font-family="Inter,Arial" font-weight="600">
+            <text x="318" y="160">50–70 cm</text>
+            <text x="268" y="244">≈90°–100°</text>
+            <text x="338" y="344">≈90°</text>
+          </g>
+          <path d="M268 262 a22 22 0 0 1 -10 -18" stroke="#e8590c" stroke-width="2" fill="none"/>
+          <!-- hotspots -->
+          <g id="hotspots"></g>
+        </svg>
+        <figcaption class="small muted">Esquema ilustrativo. Las medidas son referencias; ajústalas a cada persona.</figcaption>
+      </figure>
+      <div class="puesto__side">
+        <div class="card puesto__detail" id="puestoDetail" aria-live="polite"></div>
+        <ol class="puesto__list" id="puestoList"></ol>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Medidas de referencia</h3>
+      <div class="table-wrap"><table class="plain" id="medidas"><thead><tr><th>Elemento</th><th>Medida o criterio</th><th>Se ajusta con</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QA ===================== -->
+<section class="sec" id="qa">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">7 · Lista de chequeo QA</p>
+      <h2>Ergonomía cognitiva y puesto de trabajo</h2>
+      <p class="lead">Audita la carga mental, el riesgo psicosocial, la fatiga visual y las condiciones seguras durante el ciclo de desarrollo. Marca cada ítem; el resultado se calcula solo.</p>
+    </header>
+    <div class="qa-meta card">
+      <label>Persona o puesto evaluado<input id="qaWho" type="text" placeholder="Ej.: Desarrollador frontend – puesto 3"></label>
+      <label>Área<input id="qaArea" type="text" placeholder="Ej.: Sala de desarrollo"></label>
+      <label>Auditor/a<input id="qaAud" type="text" placeholder="Nombre"></label>
+      <label>Fecha<input id="qaDate" type="date"></label>
+    </div>
+    <div class="qa-layout">
+      <div id="qaList"></div>
+      <aside class="qa-score card" id="qaScore" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EMERGENCIAS ===================== -->
+<section class="sec sec--alt" id="emergencias">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">8 · Respuesta ante emergencias</p>
+      <h2>Qué hacer y quién lo hace</h2>
+      <p class="lead">Resumen interactivo del flujograma de la Actividad 4 con sus actores y responsabilidades, junto al plano de la empresa y la ruta de evacuación.</p>
+    </header>
+    <div class="tabs" id="eTabs" role="tablist" aria-label="Escenarios de emergencia"></div>
+    <ol class="timeline" id="eSteps"></ol>
+    <div class="grid2">
+      <div class="card">
+        <h3>Roles y responsabilidades</h3>
+        <ul class="roles" id="roles"></ul>
+      </div>
+      <div class="card">
+        <h3>Antes de una emergencia</h3>
+        <ul class="ticks">
+          <li>Conoce la salida de emergencia y el punto de encuentro fuera del local.</li>
+          <li>Mantén despejadas las rutas de evacuación (sin cajas ni cables).</li>
+          <li>Revisa que el extintor de riesgo eléctrico y el botiquín estén vigentes.</li>
+          <li>Participa en los simulacros y en la capacitación de la brigada.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid2 figs">
+      <figure class="card fig">
+        <button class="fig__btn" data-zoom="img/flujograma.webp" data-cap="Flujograma BPMN/UML de respuesta ante emergencias (Actividad 4)" aria-label="Ampliar el flujograma">
+          <img src="img/flujograma.webp" alt="Flujograma de respuesta ante emergencias con carriles para brigadista, líder de evacuación, personal de TI, coordinador SST y organismos de socorro" loading="lazy" width="1408" height="768">
+        </button>
+        <figcaption>Flujograma de respuesta ante emergencias (toca para ampliar)</figcaption>
+      </figure>
+      <figure class="card fig">
+        <button class="fig__btn" data-zoom="img/plano.webp" data-cap="Plano de Nexora Soft S.A.S., 120 m², con ruta de evacuación" aria-label="Ampliar el plano">
+          <img src="img/plano.webp" alt="Plano de Nexora Soft con cuarto de servidores, cocina, sala de desarrollo, soporte, gerencia, ruta de evacuación y punto de encuentro" loading="lazy" width="1429" height="1010">
+        </button>
+        <figcaption>Plano de la empresa y ruta de evacuación (toca para ampliar)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cumplimiento">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">Entrega</p>
+      <h2>Lo que incluye esta actividad</h2>
+    </header>
+    <ul class="deliver" id="deliver"></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <div class="brand brand--foot"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="26" height="26"><path d="M32 6l22 8v17c0 14-9.500 23-22 27C19.500 54 10 45 10 31V14z" fill="#fff"/><path d="M22 32l8 8 14-16" fill="none" stroke="#f08a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand__txt"><strong>Nexora Soft S.A.S.</strong><small>Portal SST</small></span></div>
+      <p class="small">Aprendiz: Giovanny Andrés Martínez Forero · Ficha 3492142<br>Instructora: Diana Constanza Perdomo<br>SENA · Tecnólogo en Análisis y Desarrollo de Software · Noviembre 2026</p>
+      <p class="small">Competencia 220601501 · RAP 02 y RAP 03 · Actividad 5.</p>
+    </div>
+    <div>
+      <h2 class="h4">Normatividad de referencia</h2>
+      <ul class="small links">
+        <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=72173" target="_blank" rel="noopener">Decreto 1072 de 2015 (SG-SST)</a></li>
+        <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48365" target="_blank" rel="noopener">Ley 1562 de 2012</a></li>
+        <li><a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=31607" target="_blank" rel="noopener">Resolución 2646 de 2008 (riesgo psicosocial)</a></li>
+        <li><a href="https://www.minsalud.gov.co/Ministerio/Institucional/Procesos%20y%20procedimientos/GTHG01.pdf" target="_blank" rel="noopener">GTC 45 (guía GTHG01 MinSalud)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h4">Aviso</h2>
+      <p class="small">Material educativo elaborado para una empresa ficticia base. La valoración de riesgos es una propuesta académica y no reemplaza la evaluación del SG-SST de una empresa real.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__back" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="modal__x" data-close aria-label="Cerrar">✕</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" role="region" aria-label="Alertas de descanso"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
